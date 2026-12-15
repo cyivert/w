@@ -1,0 +1,20 @@
+{
+  "name": "w",
+  "interface": {
+    "displayName": "w"
+  },
+  "plugins": [
+    {
+      "name": "w",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "w",
+  "displayName": "w",
+  "version": "0.1.0",
+  "description": "Agent skills for Claude Code, Codex, Antigravity and Gemini CLI. Includes assist-me, which turns rough prompts into context-grounded instructions and per-agent briefs.",
+  "author": {
+    "name": "cyivert",
+    "url": "https://github.com/cyivert"
+  },
+  "homepage": "https://github.com/cyivert/w",
+  "repository": "https://github.com/cyivert/w",
+  "keywords": ["skills", "prompting", "delegation", "subagents"],
+  "suggestedPrompts": [
+    "/assist-me review my current changes with whatever specialist role fits best",
+    "/assist-me split this task across agents with clear roles and scopes",
+    "/assist-me turn my rough idea into a clear prompt I can run or reuse"
+  ]
+}

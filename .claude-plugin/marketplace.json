@@ -1,0 +1,17 @@
+{
+  "name": "w",
+  "owner": {
+    "name": "cyivert",
+    "url": "https://github.com/cyivert"
+  },
+  "description": "Marketplace for the w skills plugin.",
+  "plugins": [
+    {
+      "name": "w",
+      "source": "./",
+      "description": "Agent skills for Claude Code, Codex, Antigravity and Gemini CLI. Includes assist-me, which turns rough prompts into context-grounded instructions and per-agent briefs.",
+      "category": "productivity",
+      "keywords": ["skills", "prompting", "delegation", "subagents"]
+    }
+  ]
+}
