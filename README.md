@@ -1,41 +1,108 @@
-# Assist Me (`dap-me`)
+# w
 
-Turn vague, rough, or shorthand prompts into sharp, context-grounded AI instructions—synthesizing concrete specialist roles and decomposing multi-agent delegations with clear per-agent briefs.
+Agent skills for Claude Code, Codex, Antigravity and Gemini CLI. Each tool installs the same `skills/` folder through its own manifest.
 
-## Platforms
+## Skills
 
-Each platform lives in its own self-contained folder with native packaging and installation instructions:
+| Skill | What it does |
+| :--- | :--- |
+| `assist-me` | Turns a rough or shorthand request into context-grounded instructions. It picks a specialist role from the actual files, splits work across agents when that helps, and writes a self-contained brief for each agent. |
 
-| Platform | Folder | Trigger | Guide |
-| :--- | :--- | :--- | :--- |
-| **Google Antigravity & Gemini CLI** | [`gemini/`](./gemini/) | `/assist-me` | [gemini/README.md](./gemini/README.md) |
-| **Claude Code** | [`claude/`](./claude/) | `/assist-me` | [claude/README.md](./claude/README.md) |
-| **ChatGPT** | [`chatgpt/`](./chatgpt/) | `@assist-me` | [chatgpt/assist-me/README.md](./chatgpt/assist-me/README.md) |
+## Install
 
-## Repository Structure
+Pick one route per tool. A plugin install and an npx install of the same skill leave you with two copies.
 
-```text
-dap-me/
-├── README.md
-├── gemini/              # Google Antigravity plugin + Gemini CLI extension
-│   ├── plugin.json
-│   ├── gemini-extension.json
-│   ├── commands/assist-me.toml
-│   ├── README.md
-│   └── skills/assist-me/
-├── claude/              # Claude Code plugin
-│   ├── .claude-plugin/plugin.json
-│   ├── README.md
-│   └── skills/assist-me/
-└── chatgpt/             # ChatGPT plugin + uploadable zip
-    ├── assist-me/
-    └── assist-me.zip
+### Claude Code
+
+```bash
+claude plugin marketplace add cyivert/w
+claude plugin install w@w
 ```
 
-## Quick Install (Gemini / Antigravity)
+Inside a session on Claude Code 2.1.275 or later, one step works: `/plugin install w --marketplace cyivert/w`.
 
-- **Antigravity CLI:** `agy plugin install https://github.com/<owner>/dap-me/tree/main/gemini`
-- **Antigravity manual:** copy `gemini/` into `%USERPROFILE%\.gemini\config\plugins\assist-me\` (Windows) or `~/.gemini/config/plugins/assist-me/` (macOS/Linux)
-- **Gemini CLI:** clone this repo, then run `gemini extensions install --path ./dap-me/gemini`
+Run the skill with `/w:assist-me`, or `/assist-me` when no other command has that name.
 
-See each platform's README above for full setup details.
+### Codex
+
+```bash
+codex plugin marketplace add cyivert/w
+codex plugin add w@w
+```
+
+Update with `codex plugin marketplace upgrade w`.
+
+### Antigravity
+
+```bash
+agy plugin install https://github.com/cyivert/w
+```
+
+Run the same command again to update. The Antigravity CLI turns the skill into `/assist-me`.
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/cyivert/w
+```
+
+Update with `gemini extensions update w`. Run the skill with `/assist-me`.
+
+### Other agents (npx)
+
+```bash
+npx skills@latest add cyivert/w -a <agent>
+```
+
+This copies the skill files into the agent's skills folder. It needs Node 22.20 or later. The agent ids are listed at [skills.sh](https://skills.sh). Update with `npx skills@latest update`.
+
+### Try a local checkout
+
+| Tool | Command |
+| :--- | :--- |
+| Claude Code | `claude --plugin-dir .` |
+| Codex | `codex plugin marketplace add .` then `codex plugin add w@w` |
+| Gemini CLI | `gemini extensions link .` |
+| Antigravity | `agy plugin install .` |
+
+## Repository layout
+
+```text
+w/
+├── skills/                          # the only copy of every skill
+│   └── assist-me/
+│       ├── SKILL.md
+│       └── examples/patterns.md
+├── commands/assist-me.toml          # Gemini CLI slash command
+├── .claude-plugin/
+│   ├── plugin.json                  # Claude Code plugin
+│   └── marketplace.json             # Claude Code marketplace
+├── .codex-plugin/plugin.json        # Codex plugin
+├── .agents/plugins/marketplace.json # Codex marketplace
+├── .antigravity-plugin/plugin.json  # Antigravity plugin
+├── gemini-extension.json            # Gemini CLI extension
+├── package.json                     # holds the version
+├── scripts/sync-version.mjs         # copies the version into each manifest
+└── .github/workflows/check.yml      # fails when a manifest version differs
+```
+
+## Add a skill
+
+1. Create `skills/<name>/SKILL.md`. Keep the folder directly under `skills/`, because Claude Code and Gemini CLI look for skills only at that depth.
+2. In the frontmatter, `name` must match the folder name. Use lowercase letters, digits and hyphens, at most 64 characters. `description` says what the skill does and when to use it, at most 1024 characters.
+3. Describe actions, not one tool's names. Write "start a read-only subagent", not the subagent type of one platform. Put notes that apply to one platform in `skills/<name>/references/<platform>.md`.
+4. For a Gemini CLI slash command, copy `commands/assist-me.toml` to `commands/<name>.toml`. The other tools give each skill a command without extra files.
+5. Run `claude plugin validate --strict .` and `gemini extensions validate .`.
+
+The manifests need no change: every tool scans `skills/`.
+
+## Release
+
+1. Add the changes to `CHANGELOG.md` and commit.
+2. Run `npm version patch` (or `minor`, `major`). It bumps `package.json`, copies the version into the four manifests, commits, and tags.
+3. Run `git push --follow-tags`.
+
+## Directory submissions
+
+- **ChatGPT and Codex plugin directory.** `npm run package:codex` builds `w.zip` from the last commit. Upload it in the plugin dashboard, which needs a verified developer identity.
+- **Claude plugin directory.** Submit at claude.ai/directory/manage. The directory requires a `LICENSE` file and recommends an icon at `.claude-plugin/icon.png`. Run `claude plugin validate --profile directory .` to see what it would refuse.
