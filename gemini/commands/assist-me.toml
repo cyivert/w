@@ -1,0 +1,6 @@
+description = "Turn a rough or vague prompt into sharp, context-grounded execution or a multi-agent delegation."
+prompt = """
+Activate and follow the `assist-me` skill to process the user's request below:
+
+{{args}}
+"""

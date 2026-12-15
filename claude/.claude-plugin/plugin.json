@@ -1,0 +1,6 @@
+{
+  "name": "assist-me",
+  "displayName": "Assist Me",
+  "version": "0.1.0",
+  "description": "Turns vague or rough prompts into sharp, context-grounded AI instructions—synthesizing concrete specialist roles and decomposing multi-agent delegations with clear per-agent briefs."
+}
