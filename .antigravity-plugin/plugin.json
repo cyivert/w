@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/cyivert/w",
   "repository": "https://github.com/cyivert/w",
+  "license": "MIT",
   "keywords": ["skills", "prompting", "delegation", "subagents"],
   "suggestedPrompts": [
     "/assist-me review my current changes with whatever specialist role fits best",

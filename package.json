@@ -2,6 +2,7 @@
   "name": "w",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Agent skills for Claude Code, Codex, Antigravity and Gemini CLI.",
   "repository": {
     "type": "git",

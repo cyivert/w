@@ -107,4 +107,8 @@ The manifests need no other change, because every tool scans `skills/`.
 ## Directory submissions
 
 - **ChatGPT and Codex plugin directory.** `npm run package:codex` builds `w.zip` from the last commit. Upload it in the plugin dashboard, which needs a verified developer identity. Before the first upload, add a square logo and composer icon, each at least 48 px, and set `interface.logo` and `interface.composerIcon` in `.codex-plugin/plugin.json`.
-- **Claude plugin directory.** Submit at claude.ai/directory/manage. The directory requires a `LICENSE` file and recommends an icon at `.claude-plugin/icon.png`. Run `claude plugin validate --profile directory .` to see what it would refuse.
+- **Claude plugin directory.** Submit at claude.ai/directory/manage. The directory recommends an icon at `.claude-plugin/icon.png`. Run `claude plugin validate --profile directory .` to see what it would refuse.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
