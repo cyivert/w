@@ -1,7 +1,7 @@
 ---
 name: assist-me
 description: >-
-  Use this skill when the user invokes @assist-me or /assist-me, asks to sharpen or expand a
+  Use this skill when the user invokes /assist-me or @assist-me, asks to sharpen or expand a
   rough/vague prompt, gives a placeholder role or split as a starting example
   (e.g., "like a senior engineer, or whatever fits best"), or asks to divide and
   delegate a task across one or more agents. Do not trigger for simple,
@@ -55,7 +55,8 @@ agents (e.g., "have another agent review this", "split across a few agents",
    - **Specialist `Role` & Lens:** Distinct domain role + concrete checks/criteria.
    - **Exact Scope & Non-Overlap:** Owned files, symbols, or questions—plus what
      sibling agents own so work is not duplicated.
-   - **Essential Context:** Key facts, constraints, or prior decisions.
+   - **Essential Context:** Key facts, constraints, or prior decisions (subagents
+     start fresh).
    - **Return Contract:** Exact output format and definition of done (e.g.,
      severity-ranked findings with `file:line` evidence, concrete fixes, or
      explicit "no issues found").

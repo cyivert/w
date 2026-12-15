@@ -13,7 +13,7 @@ Inspects the active plan and modified files (for example, `.env` loading and a
 settings migration in `src/settings.py`).
 
 **Sharpened framing (shown in 2 lines before executing):**
-- **Role:** *Configuration & Secrets Migration Reviewer* (`research`, `pro`)
+- **Role:** *Configuration & Secrets Migration Reviewer* (read-only, high reasoning)
 - **Lens:** Env-precedence bugs, leaked/default secrets, backward compatibility
   with legacy callers, and missing validation on startup.
 
@@ -32,7 +32,7 @@ the four checks above, and a return contract (severity-ranked issues with
 Inspects the diff and sees it touches a SQL query builder, API auth middleware,
 and unit tests.
 
-**Refined decomposition (parallel, read-only `research` subagents):**
+**Refined decomposition (parallel, read-only subagents):**
 1. **Role:** *Auth & Query Security Auditor*
    - **Scope:** Middleware + SQL query changes only (excludes test suite).
    - **Lens:** Auth bypasses, injection/parameterization, privilege escalation.
